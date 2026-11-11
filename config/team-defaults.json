@@ -1,0 +1,31 @@
+{
+  "version": "2026.11.11",
+  "region": "粤西桂琼",
+  "timezone": "Asia/Shanghai",
+  "operating_reports": {
+    "group": "粤西桂琼区",
+    "file_pattern": "城市&商户运营数据报表_{YYYYMMDD}.xlsx",
+    "route": "群聊 → 搜索会话内容 → 文件 → 精确日期文件右侧… → 下载",
+    "owner_column": "C2负责人"
+  },
+  "documents": {
+    "commercial": {"title": "粤西桂琼商业化&推广包", "url": "https://dcar.feishu.cn/sheets/XTw9s8I0qhPXuUtKC9UcmEzHnKd?sheet=qhmZlY", "sheet": ""},
+    "attainment_plan": {"title": "粤西桂琼区周达成规划", "url": "https://dcar.feishu.cn/wiki/BO4VwIiYLiOTtqkuudAcUtJznmh", "vehicle_sheet": "主城车源", "promotion_sheet": "营销包"},
+    "drop_review": {"title": "粤西桂琼掉签商家复盘", "url": "https://dcar.feishu.cn/wiki/MrwTwk91Ei5qSjkIw8YcfX67nxf", "sheet": ""},
+    "execution_standard": {"title": "粤西琼宁新周报 V2 执行标准", "url": "https://dcar.feishu.cn/wiki/SgeDwxqqViGyznkz1rccwTDSnZt", "effective_from": "2026-11-W2"}
+  },
+  "monthly_target_sources": {
+    "2026-11": {"title": "11月任务", "url": "https://dcar.feishu.cn/wiki/CbDvwQOAUimt5AkdVnQcSkfen3V?sheet=zDWk9W", "sheet": "个人目标", "month": "2026-11"}
+  },
+  "dashboards": {
+    "promotion_income": {"title": "推广监控看板", "url": "https://data.bytedance.net/aeolus/pages/dashboard/1542475?appId=36&sheetId=2168959", "tab": "核心指标", "owner_filter": "BD"},
+    "independent_paid": {"title": "推广监控看板", "url": "https://data.bytedance.net/aeolus/pages/dashboard/1542475?appId=36&sheetId=2805008", "tab": "独立付费管理", "owner_filter": "姓名"},
+    "daily_vehicle": {"title": "车源监控", "url": "https://data.bytedance.net/aeolus/pages/dashboard/1225155?appId=36&sheetId=1624400", "tab": "车源监控-城市", "owner_filter": "所属C2负责人", "metric_basis": "daily_snapshot_total"}
+  },
+  "planning_defaults": {
+    "recovery_quantity_fallback": "pre_drop_stock_as_plan_not_commitment",
+    "promotion_plan_fallback": 2800,
+    "existing_stock_growth_top_n": 4,
+    "include_post_link": false
+  }
+}
