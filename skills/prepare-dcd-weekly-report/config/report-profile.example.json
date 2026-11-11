@@ -1,0 +1,44 @@
+{
+  "profile_version": 1,
+  "subject": {
+    "owner": "<填写负责人姓名>",
+    "owner_aliases": [],
+    "region": "<填写区域名称>",
+    "timezone": "Asia/Shanghai"
+  },
+  "documents": {
+    "weekly_report": {
+      "title": "<填写周报文档标题>",
+      "url": "<必填：填写接收方自己的周报文档链接>"
+    },
+    "commercial": {
+      "title": "<填写商业化与推广包文档标题>",
+      "url": "",
+      "sheet": ""
+    },
+    "attainment_plan": {
+      "title": "<填写周达成规划文档标题>",
+      "url": "",
+      "vehicle_sheet": "主城车源",
+      "promotion_sheet": "营销包"
+    },
+    "drop_review": {
+      "title": "<填写掉签商家复盘文档标题>",
+      "url": "",
+      "sheet": ""
+    }
+  },
+  "dashboards": {
+    "promotion_income": {
+      "title": "推广监控看板",
+      "url": "",
+      "tab": "核心指标",
+      "owner_filter": "BD"
+    }
+  },
+  "automation_rules": null,
+  "files": {
+    "download_dir": "~/Downloads",
+    "output_dir": "./outputs"
+  }
+}

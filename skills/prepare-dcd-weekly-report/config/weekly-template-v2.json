@@ -1,0 +1,55 @@
+{
+  "schema": "weekly-template-layout.v2",
+  "template_id": "weekly-2026-10-v2",
+  "evidence_kind": "user_screenshots_and_explicit_instructions",
+  "live_bindings_stored": false,
+  "top_level_sections": ["一、车源进度", "二、商业化进度", "三、独立付费专项", "四、后链路优秀商家案例分享"],
+  "position_policy": "report_period_key + section_path + anchor + header_signature; require exactly one live match",
+  "vehicle_progress": {
+    "section_path": ["一、车源进度"],
+    "anchor": "月末车源增长目标",
+    "headers": ["月末车源增长目标", "本周完成", "完成率", "GAP", "上周车源", "本周车源增长", "上月末车源"],
+    "value_row": 2,
+    "fields": ["vehicle_month_target", "vehicle_current_total", "vehicle_attainment", "vehicle_gap", "vehicle_previous_total", "vehicle_net_change", "vehicle_previous_month_end"],
+    "protected_columns": [1],
+    "deferred_row_group": {"anchor": "日均车源增长目标", "rows": [3, 4], "policy": "profile.daily_vehicle_policy", "target_action": "keep", "required_source_reference": "references/source-backed-refresh.md"}
+  },
+  "vehicle_details": {
+    "recovery_new": {"section_path": ["一、车源进度"], "anchor": "新签回捞一张表", "source_sheet": "回捞及新签", "position": "existing_unchanged_anchor"},
+    "dropped_sleeping": {"section_path": ["一、车源进度"], "anchor": "掉签一张表", "source_sheet": "掉签及沉睡", "position": "existing_unchanged_anchor"},
+    "inventory_decline": {"section_path": ["一、车源进度", "存量下降分析"], "display_order": 4, "anchor": "存量下降分析", "source_sheet": "库存下滑≥3", "criteria": "previous>0 and current>0 and current-previous<=-3"},
+    "annual_unrecovered": {"section_path": ["一、车源进度", "年度掉签回捞"], "display_order": 5, "anchor": "年度掉签回捞", "baseline": "prior_year_12_31", "criteria": "baseline>0 and current=0 and current_owner=report_owner", "claims": "unrecovered_at_cutoff_not_never_recovered_during_year"}
+  },
+  "vehicle_plan": {"section_path": ["一、车源进度", "下周目标规划"], "display_order": 6, "anchor": "下周目标规划", "text_prefix": "新签、回捞、存量增发", "source": "canonical_action_plan", "old_location_forbidden": true},
+  "commercial_consumption": {
+    "section_path": ["二、商业化进度"],
+    "anchor": "基础消耗目标",
+    "header_rows": [1, 3, 5],
+    "value_rows": [2, 4, 6],
+    "headers": [
+      ["基础消耗目标", "达成消耗", "完成率", "日均消耗", "消耗缺口", "还需日达成消耗", "{cutoff_day}日消耗", "还需日增长消耗"],
+      ["推广目标", "达成消耗", "完成率", "日均消耗", "消耗缺口", "还需日达成消耗", "本周完成", "还需日增长消耗"],
+      ["共计", "达成消耗", "完成率", "日均消耗", "消耗缺口", "还需日达成消耗", "本周完成", "还需日增长消耗"]
+    ],
+    "protected_columns": [1],
+    "actual_semantics": "month_to_date_through_verified_cutoff",
+    "elapsed_days": "calendar_day_of_cutoff",
+    "remaining_days": "days_in_month-cutoff_day",
+    "daily_growth_basis": "monthly_daily_average",
+    "daily_growth_formula": "required_daily-actual_mtd/elapsed_days",
+    "rounding": "calculate_unrounded_then_display_to_original_precision"
+  },
+  "commercial_monthly": {
+    "section_path": ["二、商业化进度"],
+    "anchor": "本月推广目标",
+    "headers": [["本月推广目标", "目前进度", "本月缺口", "达成率"], ["本月C2目标", "目前进度", "本月缺口", "达成率"]],
+    "value_rows": [2, 4],
+    "protected_columns": [1],
+    "source_semantics": ["promotion_revenue_mtd", "c2_revenue_mtd"],
+    "not_aliases_of_consumption": true
+  },
+  "unchanged_prose": ["本周总结", "亮点", "不足", "具体动作和拜访规划"],
+  "deferred_sections": [{"section_path": ["三、独立付费专项"], "policy": "profile.independent_paid_policy", "target_action": "keep", "required_source_reference": "references/source-backed-refresh.md"}],
+  "user_owned_sections": [{"section_path": ["四、后链路优秀商家案例分享"], "policy": "preserve_no_write"}],
+  "binding_requirement": "Coordinates, DOM block IDs and table ordinals are run-local; do not reuse historic bindings. Screenshots establish intended layout, not a live page verification."
+}

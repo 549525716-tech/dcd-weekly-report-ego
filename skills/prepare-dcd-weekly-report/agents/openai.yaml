@@ -1,0 +1,4 @@
+interface:
+  display_name: "每周汇报 Skill"
+  short_description: "复制飞书上周完整区块，更新本周汇报、计划表并完成版式校验"
+  default_prompt: "Use $prepare-dcd-weekly-report to update the full Feishu weekly briefing, keep section 4 user-owned, and verify the saved layout."

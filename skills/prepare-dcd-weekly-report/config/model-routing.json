@@ -1,0 +1,59 @@
+{
+  "policy_version": "2026.10.07-inherit-session",
+  "model_policy": "inherit_current_session",
+  "priorities": ["verified_quality", "end_to_end_efficiency", "token_cost"],
+  "roles": {
+    "decision": {
+      "model": "inherit",
+      "reasoning_effort": "inherit",
+      "live_write": false,
+      "dispatch_when": "unresolved substantive business decision or captured mutation fault; not ordinary arithmetic or already approved amendments"
+    },
+    "executor": {
+      "model": "inherit",
+      "reasoning_effort": "inherit",
+      "live_write": "single_controller_only"
+    },
+    "data_engineer": {
+      "model": "inherit",
+      "reasoning_effort": "inherit",
+      "live_write": false,
+      "dispatch_when": "bounded independent local work that genuinely overlaps useful UI or skill implementation work"
+    },
+    "independent_qa": {
+      "model": "inherit",
+      "reasoning_effort": "inherit",
+      "live_write": false,
+      "must_differ_from": ["decision", "executor"]
+    }
+  },
+  "dispatch": {
+    "fork_turns": "none",
+    "retain_authorized_existing_ui_controller": true,
+    "retained_controller_profiles": {},
+    "inheritance_dispatch": "omit model and reasoning_effort in the actual spawn call; inherit is a policy marker, never a callable model ID",
+    "controller_change_boundary": "only a real task need or safety fault; saved_or_audited_transaction and one supported verified lease transfer; no handoff solely for model/effort metadata",
+    "separate_decision_agent_always_required": false,
+    "separate_data_agent_always_required": false,
+    "qa_rounds_per_revision": 1,
+    "qa_repair_scope": "confirmed defects and genuine dependencies only",
+    "max_task_prompt_chars": 6000,
+    "max_inline_evidence_chars": 8000,
+    "poll_timeout_ms": 30000,
+    "qa_soft_target_seconds": 180,
+    "amendment_soft_target_seconds": 480,
+    "full_week_soft_target_seconds": 1800,
+    "limits_are": "diagnostic targets, not tool-enforced billing caps or permission to skip required verification"
+  },
+  "contingency": {
+    "reference": "references/emergency-recovery.md",
+    "read_or_bind_warning_seconds": 30,
+    "no_progress_diagnosis_seconds": 120,
+    "same_incident_no_evidence_stop_seconds": 300,
+    "checkpoint_source": "existing execution state, browser ledger and evidence index; bounded change record for amendments",
+    "timer_semantics": "advisory; never cancel or duplicate an uncertain write; no background watchdog"
+  },
+  "silent_model_fallback": false,
+  "unavailable_role_action": "block_dependent_work_and_report",
+  "scope": "weekly-report role dispatch only; does not change app-wide or current-thread model"
+}
